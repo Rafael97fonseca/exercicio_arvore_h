@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include "arvore.h"
+
+int main() {
+    Arvore *arv = criar_arvore();
+
+    
+    int valores[] = {50, 30, 70, 20, 40, 60, 80};
+    for (int i = 0; i < 7; i++)
+        inserir_arvore(arv, valores[i]);
+
+    printf("Árvore em-ordem inicial: ");
+    percorrer_in_ordem(arv->raiz);
+    printf("\n");
+
+  
+    printf("\nRemovendo nó folha (20)...\n");
+    remover_arvore(arv, 20);
+    percorrer_in_ordem(arv->raiz);
+    printf("\n");
+
+   
+    printf("\nRemovendo nó com um filho (30)...\n");
+    remover_arvore(arv, 30);
+    percorrer_in_ordem(arv->raiz);
+    printf("\n");
+
+   
+    printf("\nRemovendo nó com dois filhos (50)...\n");
+    remover_arvore(arv, 50);
+    percorrer_in_ordem(arv->raiz);
+    printf("\n");
+
+    destruir_arvore(arv);
+    return 0;
+}

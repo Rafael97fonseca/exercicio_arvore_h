@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "arvore.h"
+
+
+int altura_no(NoArvore *no) {
+    if (no == NULL)
+        return -1; // árvore vazia tem altura -1
+    int alt_esq = altura_no(no->esq);
+    int alt_dir = altura_no(no->dir);
+    return 1 + (alt_esq > alt_dir ? alt_esq : alt_dir);
+}
+
+
+int altura_arvore(Arvore *arv) {
+    if (arv == NULL || arv->raiz == NULL)
+        return -1;
+    return altura_no(arv->raiz);
+}
+
+int main() {
+    Arvore *arv = criar_arvore();
+    inserir_arvore(arv, 10);
+    inserir_arvore(arv, 5);
+    inserir_arvore(arv, 1);
+    inserir_arvore(arv, 7);
+    inserir_arvore(arv, 40);
+    inserir_arvore(arv, 50);
+
+    printf("Altura da arvore: %d\n", altura_arvore(arv));
+
+    destruir_arvore(arv);
+    return 0;
+}

@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "arvore.h"
+
+
+int verificar_ABB_aux(NoArvore *no, int min, int max) {
+    if (no == NULL)
+        return 1; 
+
+   
+    if (no->chave <= min || no->chave >= max)
+        return 0;
+
+   
+    return verificar_ABB_aux(no->esq, min, no->chave) &&
+           verificar_ABB_aux(no->dir, no->chave, max);
+}
+
+
+int verificar_ABB(Arvore *arv) {
+    if (arv == NULL || arv->raiz == NULL)
+        return 1; 
+
+    
+    return verificar_ABB_aux(arv->raiz, -2147483648, 2147483647);
+}
+
+int main() {
+    Arvore *arv = criar_arvore();
+
+    inserir_arvore(arv, 8);
+    inserir_arvore(arv, 3);
+    inserir_arvore(arv, 10);
+    inserir_arvore(arv, 1);
+    inserir_arvore(arv, 6);
+    inserir_arvore(arv, 14);
+
+    if (verificar_ABB(arv))
+        printf("A árvore É uma ABB.\n");
+    else
+        printf("A árvore NÃO é uma ABB.\n");
+
+    destruir_arvore(arv);
+    return 0;
+}

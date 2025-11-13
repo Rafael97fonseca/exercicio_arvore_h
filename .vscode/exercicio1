@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "arvore.h"
+
+int main() {
+    Arvore *arv = criar_arvore();
+
+    
+    int valores[] = {50, 30, 20, 40, 70, 60, 80};
+    int n = sizeof(valores) / sizeof(valores[0]);
+
+    for (int i = 0; i < n; i++)
+        inserir_arvore(arv, valores[i]);
+
+    printf("Elementos em ordem crescente (in-ordem): ");
+    percorrer_in_ordem(arv->raiz);
+    printf("\n");
+
+    destruir_arvore(arv);
+    return 0;
+}

@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include "arvore.h"
+
+int main() {
+    Arvore *arv = criar_arvore();
+
+    
+    int valores[] = {50, 30, 70, 20, 40, 60, 80};
+    int n = sizeof(valores) / sizeof(valores[0]);
+
+    for (int i = 0; i < n; i++)
+        inserir_arvore(arv, valores[i]);
+
+    printf("Percurso in-ordem da árvore: ");
+    percorrer_in_ordem(arv->raiz);
+    printf("\n\n");
+
+    
+    int buscar[] = {20, 90, 5};
+    for (int i = 0; i < 3; i++) {
+        NoArvore *resultado = buscar_arvore(arv, buscar[i]);
+        if (resultado)
+            printf("Valor %d encontrado na árvore.\n", buscar[i]);
+        else
+            printf("Valor %d NÃO encontrado na árvore.\n", buscar[i]);
+    }
+
+    destruir_arvore(arv);
+    return 0;
+}
